@@ -222,7 +222,11 @@ import Playgrounds
     print("Items: \(summary.count)")
     print("Total: \(summary.total) ₾")
     print("Most expensive: \(summary.mostExpensive)")
-    print("Average price: \(summary.total / Double(summary.count)) ₾")
+    if summary.count > 0 {
+        print("Average price: \(summary.total / Double(summary.count)) ₾")
+    } else {
+        print("Cart is empty")
+    }
 
     let friends = Int(friendsInput) ?? 1
 
@@ -234,10 +238,14 @@ import Playgrounds
         print("Invalid input: \(wrongInput)")
     }
 
-    print("Each pays: \(summary.total / Double(friends)) ₾")
+    if friends > 0 {
+        print("Each pays: \(summary.total / Double(friends)) ₾")
 
-    print("Items per person (way 1): \(Double(summary.count / friends))")
-    print("Items per person (way 2): \(Double(summary.count) / Double(friends))")
+        print("Items per person (way 1): \(Double(summary.count / friends))")
+        print("Items per person (way 2): \(Double(summary.count) / Double(friends))")
+    } else {
+        print("Number of friends must be greater than 0")
+    }
 
     // პასუხი: Double(summary.count / friends)-ში ჯერ Int-ები იყოფა და წილადი ნაწილი იკარგება (2), მერე გადადის Double-ში (2.0).
     // Double(summary.count) / Double(friends) კი ათწილადებს ყოფს და 2.5-ს იძლევა. სწორია 2.5.
