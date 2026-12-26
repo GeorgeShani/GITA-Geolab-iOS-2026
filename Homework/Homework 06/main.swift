@@ -24,7 +24,7 @@ class Account {
     }
 
     func withdraw(_ amount: Double) -> Bool {
-        if amount > balance {
+        guard amount > 0, amount <= balance else {
             return false
         }
 
