@@ -17,6 +17,8 @@ class Account {
     }
 
     func deposit(_ amount: Double) {
+        guard amount > 0 else { return }
+
         balance += amount
         history.append("+\(amount)")
     }
