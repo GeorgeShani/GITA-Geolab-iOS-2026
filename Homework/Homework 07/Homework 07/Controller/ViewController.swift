@@ -22,12 +22,7 @@ class ViewController: UIViewController {
     @IBOutlet weak var nameTextField: UITextField!
     
     private let game = QuizGame(questions: quizQuestions)
-    
-    private var hasValidName: Bool {
-        let trimmed = nameTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return !trimmed.isEmpty
-    }
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         updateScreen()
@@ -41,20 +36,18 @@ class ViewController: UIViewController {
         secondButton.setTitle(question.options[1], for: .normal)
         thirdButton.setTitle(question.options[2], for: .normal)
         
-        if hasValidName {
-            feedbackLabel.text = "აირჩიეთ პასუხი"
-            setAnswerButtonsEnabled(true)
-        } else {
-            feedbackLabel.text = "გთხოვთ, შეიყვანოთ სახელი"
-            setAnswerButtonsEnabled(false)
-        }
-        
+        feedbackLabel.text = "აირჩიეთ პასუხი"
         feedbackLabel.textColor = .secondaryLabel
+        setAnswerButtonsEnabled(true)
         nextButton.isEnabled = false
     }
-    
-    private func updateScreen() {
+
+    private func updateScoreLabel() {
         scoreLabel.text = "ქულა: \(game.score)"
+    }
+
+    private func updateScreen() {
+        updateScoreLabel()
         if let question = game.currentQuestion {
             showQuestion(question)
         } else {
@@ -95,12 +88,8 @@ class ViewController: UIViewController {
             feedbackLabel.textColor = .systemRed
         }
         
-        scoreLabel.text = "ქულა \(game.score)"
-        
-        firstButton.isEnabled = false
-        secondButton.isEnabled = false
-        thirdButton.isEnabled = false
-        
+        updateScoreLabel()
+        setAnswerButtonsEnabled(false)
         nextButton.isEnabled = true
     }
     
@@ -109,13 +98,6 @@ class ViewController: UIViewController {
         updateScreen()
     }
     
-    @IBAction func nameChanged(_ sender: UITextField) {
-        if !nextButton.isEnabled {
-            setAnswerButtonsEnabled(hasValidName)
-            feedbackLabel.text = hasValidName ? "აირჩიეთ პასუხი" : "გთხოვთ, შეიყვანოთ სახელი"
-        }
-    }
-
     private func setAnswerButtonsEnabled(_ isEnabled: Bool) {
         firstButton.isEnabled = isEnabled
         secondButton.isEnabled = isEnabled
